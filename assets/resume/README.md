@@ -1,3 +1,3 @@
 # Resume asset
 
-Place the real PDF resume here as `Ankit_Kumar_Resume.pdf`. The website's Download resume button is already wired to that path and will work once the file is added.
+Place the verified PDF resume here as `Ankit_Kumar_Resume.pdf` when it is ready. Until then, the portfolio directs resume requests to Ankit's published email rather than linking to a missing file.

@@ -1,22 +1,23 @@
 # Ankit Kumar — Developer Portfolio
 
-Responsive red-and-pink portfolio for Ankit Kumar, a B.Tech student focused on Full Stack Web Development and Generative AI.
+A responsive personal portfolio for Ankit Kumar, focused on Python full-stack development, Generative AI, and data analytics.
 
-## Current architecture
+## Architecture
 
 - Static HTML, CSS, and vanilla JavaScript frontend.
-- Lightweight Node.js API in `backend/server.js`.
-- No React, Vite, or PostgreSQL code exists in the current repository.
-- GitHub Pages hosts the frontend only; the Node API needs a separate host.
+- Lightweight Node.js API in `backend/server.js` for the portfolio assistant.
+- GitHub Pages hosts the frontend; the Node API requires a separate host.
+- No React build step or database-backed contact service is required by the frontend.
 
 ## Features
 
-- Responsive navigation, accessibility labels, focus states, and reduced-motion support.
-- Cherry-red and blush-pink design with day/night mode.
-- Hero and About portrait using `tcs pic.jpeg`.
-- Verified education content and an intentionally empty Projects section.
-- Client-side contact validation that opens a prefilled email draft.
-- AI portfolio assistant with server-side OpenAI integration and a safe portfolio fallback.
+- Responsive navigation, focus states, reduced-motion support, scroll progress, and back-to-top control.
+- Light and dark themes with saved preference and system-theme support.
+- Existing profile photo and verified education details.
+- Skills, Generative AI and analytics focus areas, and category-filtered project showcase.
+- Portfolio assistant project with optional server-side OpenAI integration and a profile-grounded offline fallback.
+- Contact-form validation that opens a prefilled email draft.
+- No resume PDF or certificates are included yet; resume requests use the published contact email.
 
 ## Local development
 
@@ -37,7 +38,7 @@ Without `OPENAI_API_KEY`, the assistant responds from approved portfolio data an
 - `GET /api/profile`
 - `GET /api/skills`
 - `GET /api/education`
-- `GET /api/projects` — returns an empty array until real projects are supplied.
+- `GET /api/projects`
 - `GET /api/chatbot/status`
 - `POST /api/chatbot/message`
 

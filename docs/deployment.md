@@ -5,11 +5,11 @@
 1. Push changes to `main`.
 2. GitHub Actions runs `.github/workflows/deploy-pages.yml`.
 3. Verify the published site at https://ankitbuilds-sec.github.io/Portfolio/.
-4. Check navigation, images, Projects empty state, theme toggle, and contact email draft.
+4. Check navigation, images, project category filters, light/dark themes, and the contact email draft.
 
 ## API and chatbot
 
-GitHub Pages cannot execute Node.js. Deploy `backend/server.js` separately on a Node host.
+GitHub Pages cannot execute Node.js. Deploy `backend/server.js` separately on a Node host. The portfolio assistant currently has an offline fallback; its hosted OpenAI integration remains optional.
 
 Set these server environment variables:
 
@@ -23,4 +23,4 @@ Set `window.__API_BASE__` in the frontend to the deployed API origin before `js/
 
 ## Current limitation
 
-The public frontend is deployed and verified. The API is implemented and locally testable, but it is not publicly hosted by GitHub Pages.
+The API is implemented but is not hosted by GitHub Pages. The frontend contact form opens an email draft; it does not submit messages to a backend.

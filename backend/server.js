@@ -6,9 +6,9 @@ const ALLOWED_ORIGINS = new Set((process.env.CORS_ALLOWED_ORIGINS || 'http://loc
 
 const profile = {
   name: 'Ankit Kumar',
-  title: 'Full Stack Web Developer and Generative AI Developer',
+  title: 'Python Full Stack Developer | Generative AI Engineer | Data Analyst',
   education: '10th at Vaishali Vidhyalaya, Mahua, Vaishali in 2021 with 75%; 12th at Vaishali H/S, Mahua, Vaishali in 2023 with 68%; B.Tech in Artificial Intelligence and Data Science at Sengunthar Engineering College, 2023–2027, CGPA 7.8/10.',
-  skills: 'HTML5, CSS3, JavaScript, responsive design, React, Node.js, Express.js, REST APIs, PostgreSQL, MongoDB, SQL, prompt engineering, LLM APIs, Git, GitHub, VS Code, and DevTools.',
+  skills: 'Python, SQL, HTML, CSS, JavaScript, React, Node.js, Express.js, REST APIs, PostgreSQL, MongoDB, prompt engineering, LLM APIs, data analytics, Git, GitHub, VS Code, and DevTools.',
   projects: 'No projects have been published yet. New projects are on their way.',
   contact: 'ankitkumar.data39@gmail.com, GitHub at github.com/ankitbuilds-SEC, and LinkedIn at linkedin.com/in/ankit-kumar-b66067406.'
 };
