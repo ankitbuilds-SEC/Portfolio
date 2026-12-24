@@ -53,6 +53,15 @@
   const escapeHtml = value => String(value).replace(/[&<>'"]/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', "'":'&#39;', '"':'&quot;' }[char])); loadEducation();
 
   document.querySelector('.copy-email')?.addEventListener('click', async event => { const button = event.currentTarget; try { await navigator.clipboard.writeText(button.dataset.email); button.innerHTML = 'Copied <span>✓</span>'; setTimeout(() => { button.innerHTML = 'Copy email <span>⧉</span>'; }, 1600); } catch { button.textContent = 'Use the email link above'; } });
+  document.querySelectorAll('[data-resume-request]').forEach(link => link.addEventListener('click', () => {
+    const subject = document.querySelector('#subject');
+    const message = document.querySelector('#message');
+    const status = document.querySelector('#form-status');
+    if (subject) subject.value = 'Resume request';
+    if (message && !message.value.trim()) message.value = 'Hello Ankit, please share your resume for my review.';
+    if (status) status.textContent = 'Complete the form to request Ankit’s resume.';
+    window.setTimeout(() => subject?.focus(), 500);
+  }));
   const form = document.querySelector('#contact-form'); form?.addEventListener('submit', event => { event.preventDefault(); const data = new FormData(form); let valid = true; ['name', 'email', 'subject', 'message'].forEach(field => { const value = String(data.get(field) || '').trim(); const error = document.querySelector(`[data-error-for="${field}"]`); const input = form.elements.namedItem(field); let message = value ? '' : 'This field is required.'; if (field === 'email' && value && !/^\S+@\S+\.\S+$/.test(value)) message = 'Enter a valid email address.'; error.textContent = message; input.setAttribute('aria-invalid', String(Boolean(message))); if (message) valid = false; }); const status = document.querySelector('#form-status'); if (!valid) { status.textContent = 'Please check the highlighted fields.'; form.querySelector('[aria-invalid="true"]')?.focus(); return; } const params = new URLSearchParams({ subject: String(data.get('subject')), body: `Name: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message')}` }); window.location.href = `mailto:ankitkumar.data39@gmail.com?${params}`; status.textContent = 'Opening your email app…'; form.reset(); form.querySelectorAll('[aria-invalid]').forEach(input => input.setAttribute('aria-invalid', 'false')); });
   form?.addEventListener('input', event => { const input = event.target; if (!input.name) return; const error = document.querySelector(`[data-error-for="${input.name}"]`); if (error && input.getAttribute('aria-invalid') === 'true' && input.validity.valid) { error.textContent = ''; input.setAttribute('aria-invalid', 'false'); } });
   backToTop?.addEventListener('click', () => scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })); document.querySelector('#copyright-year').textContent = new Date().getFullYear();
