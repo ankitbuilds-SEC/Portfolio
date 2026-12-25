@@ -16,15 +16,21 @@
 .leetcode-weekdays span:nth-child(3) { grid-row: 6; }
 .leetcode-calendar { display: grid; grid-auto-columns: 11px; grid-auto-flow: column; grid-template-rows: repeat(7, 11px); gap: 3px; min-width: max-content; }
 .leetcode-day, .leetcode-legend i { width: 11px; height: 11px; border: 1px solid var(--line); border-radius: 2px; background: var(--paper); }
-.leetcode-day[data-level="1"], .leetcode-legend i[data-level="1"] { border-color: #b6d6a5; background: #d3e8c7; }
-.leetcode-day[data-level="2"], .leetcode-legend i[data-level="2"] { border-color: #83b77a; background: #9dcf91; }
-.leetcode-day[data-level="3"], .leetcode-legend i[data-level="3"] { border-color: #4a9b60; background: #65b77a; }
-.leetcode-day[data-level="4"], .leetcode-legend i[data-level="4"] { border-color: #287047; background: #348d59; }
+.leetcode-day[data-level="1"], .leetcode-legend i[data-level="1"] { border-color: #bbc7ff; background: #d6deff; }
+.leetcode-day[data-level="2"], .leetcode-legend i[data-level="2"] { border-color: #929fff; background: #aab5ff; }
+.leetcode-day[data-level="3"], .leetcode-legend i[data-level="3"] { border-color: #6e7ef2; background: #7d8df5; }
+.leetcode-day[data-level="4"], .leetcode-legend i[data-level="4"] { border-color: #4a58c9; background: #5868df; }
 .leetcode-legend { display: flex; align-items: center; justify-content: end; gap: 5px; color: var(--muted); font: 8px "DM Mono", monospace; }
 .leetcode-legend span:first-child { margin-right: 3px; }
 .leetcode-legend span:last-child { margin-left: 3px; }
 .leetcode-status { margin: 14px 0 0; color: var(--muted); font-size: 10px; }
 .leetcode-status a { color: var(--accent-strong); }
+@media (max-width: 900px) {
+  .leetcode-calendar-wrap { gap: 0; overflow: visible; }
+  .leetcode-weekdays { display: none; }
+  .leetcode-calendar { width: 100%; min-width: 0; grid-auto-columns: minmax(0, 1fr); grid-template-rows: repeat(7, 7px); gap: 1px; }
+  .leetcode-day { width: auto; height: auto; border-radius: 1px; }
+}
 @media (max-width: 600px) {
   .leetcode-heading { align-items: flex-start; flex-direction: column; gap: 18px; }
   .leetcode-heading h2 { font-size: 38px; }

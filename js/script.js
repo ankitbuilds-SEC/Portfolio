@@ -15,7 +15,7 @@
 
   const roleElement = document.querySelector('#typed-role');
   if (roleElement && !reduced) {
-    const roles = ['Python applications', 'Generative AI experiences', 'data-informed solutions'];
+    const roles = ['Python', 'SQL', 'Power BI', 'Generative AI', 'Data Analytics'];
     let roleIndex = 0;
     let characterIndex = roles[0].length;
     let deleting = true;

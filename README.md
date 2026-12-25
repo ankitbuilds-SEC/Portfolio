@@ -13,7 +13,7 @@ A responsive personal portfolio for Ankit Kumar, focused on Python full-stack de
 
 - Responsive navigation, focus states, reduced-motion support, scroll progress, and back-to-top control.
 - Light and dark themes with saved preference and system-theme support.
-- Existing profile photo and verified education details.
+- Transparent folded-arms portrait, animated gradient hero, and verified education details.
 - Skills, Generative AI and analytics focus areas.
 - LeetCode profile link, solved-problem and streak stats, and a daily refreshed activity calendar.
 - A projects section reserved for upcoming work; the visible portfolio chatbot and its showcase have been removed.

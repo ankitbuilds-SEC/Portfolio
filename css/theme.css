@@ -1,31 +1,30 @@
 .dark-mode {
   color-scheme: dark;
-  --paper: #171d1b;
-  --surface: #202725;
-  --surface-strong: #28302d;
-  --ink: #edf0e9;
-  --muted: #a7b0aa;
-  --accent: #f27b78;
-  --accent-strong: #ff9188;
-  --accent-soft: #382a2a;
-  --sage: #344039;
-  --line: #39433e;
+  --paper: #10162c;
+  --surface: #171f3a;
+  --surface-strong: #202a4b;
+  --ink: #eff3ff;
+  --muted: #b1bfdc;
+  --accent: #9eb3ff;
+  --accent-strong: #c5b2ff;
+  --accent-soft: #202647;
+  --sage: #2b365b;
+  --line: #303c61;
   --shadow: 0 24px 70px rgba(0, 0, 0, .28);
 }
 .dark-mode body, .dark-mode { background: var(--paper); color: var(--ink); }
-.dark-mode body::before { background-image: radial-gradient(rgba(230, 238, 230, .06) .7px, transparent .7px); }
-.dark-mode .site-header { background: rgba(23, 29, 27, .88); }
-.dark-mode .site-header.scrolled { background: rgba(23, 29, 27, .96); }
+.dark-mode body::before { background-image: radial-gradient(rgba(169, 197, 255, .06) .7px, transparent .7px); }
+.dark-mode .site-header { background: rgba(11, 18, 50, .88); }
+.dark-mode .site-header.scrolled { background: rgba(11, 18, 50, .96); }
 .dark-mode .ticker, .dark-mode .skill-card, .dark-mode .empty-state, .dark-mode .contact-form, .dark-mode .education-card { background: var(--surface); }
 .dark-mode .ticker-track { color: var(--ink); }
 .dark-mode .button-ghost, .dark-mode .button-outline, .dark-mode .theme-toggle { background: var(--surface); color: var(--ink); }
 .dark-mode .button-primary { color: var(--paper); }
-.dark-mode .focus-section { background: #222b27; }
-.dark-mode .focus-item { border-color: rgba(237, 240, 233, .16); }
+.dark-mode .focus-section { background: #171f3a; }
+.dark-mode .focus-item { border-color: rgba(169, 197, 255, .16); }
 .dark-mode .process-section { background: var(--accent-soft); }
-.dark-mode .process-grid, .dark-mode .process-step { border-color: rgba(237, 240, 233, .16); }
+.dark-mode .process-grid, .dark-mode .process-step { border-color: rgba(169, 197, 255, .16); }
 .dark-mode .contact-form input, .dark-mode .contact-form textarea { color: var(--ink); }
-.dark-mode .photo-wrap { background: var(--surface); }
 @media (max-width: 780px) {
   .dark-mode .nav-menu { background: var(--paper); }
 }

@@ -9,7 +9,7 @@
     root.classList.toggle('dark-mode', night);
     toggle?.setAttribute('aria-pressed', String(night));
     toggle?.setAttribute('aria-label', night ? 'Switch to day mode' : 'Switch to night mode');
-    if (themeColor) themeColor.content = night ? '#171d1b' : '#f5f4f0';
+    if (themeColor) themeColor.content = night ? '#10162c' : '#080d2d';
     try { localStorage.setItem('portfolio-theme', night ? 'night' : 'day'); } catch { /* Theme remains available for this page view. */ }
   };
   setTheme(saved ? saved === 'night' : systemPrefersDark);
