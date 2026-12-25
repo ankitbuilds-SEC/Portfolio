@@ -13,12 +13,14 @@ A responsive personal portfolio for Ankit Kumar, focused on Python full-stack de
 
 - Responsive navigation, focus states, reduced-motion support, scroll progress, and back-to-top control.
 - Light and dark themes with saved preference and system-theme support.
-- Transparent folded-arms portrait, animated gradient hero, and verified education details.
-- Skills, Generative AI and analytics focus areas.
+- Responsive transparent folded-arms portrait, animated gradient hero, and verified education details.
+- Skills grouped by programming, analytics, visualization, full-stack development, Generative AI, and developer tools.
+- Project cards distinguish the documented Shop Mind AI repository from project titles that still need public details.
 - LeetCode profile link, solved-problem and streak stats, and a daily refreshed activity calendar.
-- A projects section reserved for upcoming work; the visible portfolio chatbot and its showcase have been removed.
-- Contact-form validation that opens a prefilled email draft.
-- No resume PDF or certificates are included yet; resume requests use the published contact email.
+- Contact-form validation with clear feedback that opens a prefilled email draft.
+- Search and social-preview metadata with a dedicated Open Graph image.
+- The Google Data Analytics certificate links to its Coursera verification page; verification links for the Forage simulations are not available in the current portfolio materials.
+- No resume PDF is included yet; resume requests use the published contact email.
 
 ## Local development
 
@@ -32,6 +34,10 @@ npm start
 Serve the static frontend from another terminal and open `index.html`. On localhost the frontend uses `http://localhost:3000` for API calls.
 
 The backend assistant API remains optional. Without `OPENAI_API_KEY`, its endpoints respond from approved portfolio data and report `provider: offline`.
+
+Project screenshots, public source links, and verified technology details for Blinkit Data Analysis, Sales Analysis Dashboard, and Google Search Analysis are not included in the current repository. The portfolio labels these as outstanding rather than inventing project claims. The public `smartcart-ai` repository is linked from the AI recommendation project card.
+
+The resume PDF is not included. Until the verified PDF is added as `assets/resume/Ankit_Kumar_Resume.pdf`, the portfolio routes resume requests through the contact form.
 
 ## API routes
 
@@ -51,6 +57,6 @@ The frontend deploys automatically to:
 
 https://ankitbuilds-sec.github.io/Portfolio/
 
-The Pages workflow refreshes `data/leetcode.json` daily from the public LeetCode profile (00:17 UTC) and deploys the updated activity snapshot without committing generated daily data. The last committed snapshot remains available if LeetCode is temporarily unreachable.
+The Pages workflow refreshes `data/leetcode.json` daily from the public LeetCode profile (00:17 UTC). The portfolio validates the snapshot username and values, and retains the saved statistics with a profile link if activity cannot be refreshed.
 
 The backend assistant API is not used by the current frontend. If you deploy it separately for another client, configure `OPENAI_API_KEY`, `OPENAI_MODEL`, and `CORS_ALLOWED_ORIGINS` on the Node host.

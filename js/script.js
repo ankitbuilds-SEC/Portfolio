@@ -4,8 +4,16 @@
   const header = document.querySelector('.site-header');
   const toggle = document.querySelector('.menu-toggle'); const menu = document.querySelector('#site-menu');
   const links = [...document.querySelectorAll('.nav-link')]; const sections = [...document.querySelectorAll('main section[id]')];
+  const closeMenu = () => { menu?.classList.remove('open'); toggle?.setAttribute('aria-expanded', 'false'); };
   toggle?.addEventListener('click', () => { const open = menu.classList.toggle('open'); toggle.setAttribute('aria-expanded', String(open)); });
-  links.forEach(link => link.addEventListener('click', () => { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }));
+  links.forEach(link => link.addEventListener('click', closeMenu));
+  menu?.addEventListener('click', event => { if (event.target.closest('a[href^="#"]')) closeMenu(); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu?.classList.contains('open')) {
+      closeMenu();
+      toggle?.focus();
+    }
+  });
   const progressBar = document.querySelector('#scroll-progress-bar');
   const backToTop = document.querySelector('#back-to-top');
   backToTop?.classList.add('back-to-top');
@@ -44,8 +52,51 @@
     if (status) status.textContent = 'Complete the form to request Ankit’s resume.';
     window.setTimeout(() => subject?.focus(), 500);
   }));
-  const form = document.querySelector('#contact-form'); form?.addEventListener('submit', event => { event.preventDefault(); const data = new FormData(form); let valid = true; ['name', 'email', 'subject', 'message'].forEach(field => { const value = String(data.get(field) || '').trim(); const error = document.querySelector(`[data-error-for="${field}"]`); const input = form.elements.namedItem(field); let message = value ? '' : 'This field is required.'; if (field === 'email' && value && !/^\S+@\S+\.\S+$/.test(value)) message = 'Enter a valid email address.'; error.textContent = message; input.setAttribute('aria-invalid', String(Boolean(message))); if (message) valid = false; }); const status = document.querySelector('#form-status'); if (!valid) { status.textContent = 'Please check the highlighted fields.'; form.querySelector('[aria-invalid="true"]')?.focus(); return; } const params = new URLSearchParams({ subject: String(data.get('subject')), body: `Name: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message')}` }); window.location.href = `mailto:ankitkumar.data39@gmail.com?${params}`; status.textContent = 'Opening your email app…'; form.reset(); form.querySelectorAll('[aria-invalid]').forEach(input => input.setAttribute('aria-invalid', 'false')); });
-  form?.addEventListener('input', event => { const input = event.target; if (!input.name) return; const error = document.querySelector(`[data-error-for="${input.name}"]`); if (error && input.getAttribute('aria-invalid') === 'true' && input.validity.valid) { error.textContent = ''; input.setAttribute('aria-invalid', 'false'); } });
+  const form = document.querySelector('#contact-form');
+  const formStatus = document.querySelector('#form-status');
+  const fieldError = (field, value, input) => {
+    if (!value) return 'This field is required.';
+    if (field === 'name' && value.length < 2) return 'Enter at least 2 characters.';
+    if (field === 'email' && !input.validity.valid) return 'Enter a valid email address.';
+    if (field === 'subject' && value.length < 3) return 'Enter at least 3 characters.';
+    if (field === 'message' && value.length < 20) return 'Enter at least 20 characters.';
+    return '';
+  };
+  form?.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    let valid = true;
+    ['name', 'email', 'subject', 'message'].forEach(field => {
+      const value = String(data.get(field) || '').trim();
+      const error = form.querySelector(`[data-error-for="${field}"]`);
+      const input = form.elements.namedItem(field);
+      const message = fieldError(field, value, input);
+      error.textContent = message;
+      input.setAttribute('aria-invalid', String(Boolean(message)));
+      if (message) valid = false;
+    });
+    if (!valid) {
+      formStatus.textContent = 'Please check the highlighted fields.';
+      form.querySelector('[aria-invalid="true"]')?.focus();
+      return;
+    }
+    const params = new URLSearchParams({
+      subject: String(data.get('subject')).trim(),
+      body: `Name: ${String(data.get('name')).trim()}\nEmail: ${String(data.get('email')).trim()}\n\n${String(data.get('message')).trim()}`,
+    });
+    formStatus.textContent = 'Your email app should open with a prefilled draft. If it does not, use the email link above.';
+    window.location.href = `mailto:ankitkumar.data39@gmail.com?${params}`;
+  });
+  form?.addEventListener('input', event => {
+    const input = event.target;
+    if (!input.name) return;
+    const error = form.querySelector(`[data-error-for="${input.name}"]`);
+    if (!error || input.getAttribute('aria-invalid') !== 'true') return;
+    const message = fieldError(input.name, input.value.trim(), input);
+    error.textContent = message;
+    input.setAttribute('aria-invalid', String(Boolean(message)));
+    if (!form.querySelector('[aria-invalid="true"]')) formStatus.textContent = '';
+  });
   backToTop?.addEventListener('click', () => scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })); document.querySelector('#copyright-year').textContent = new Date().getFullYear();
 
 })();

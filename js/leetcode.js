@@ -1,6 +1,7 @@
 (() => {
+  const username = 'NdOY6P9yIc';
   const file = new URL('data/leetcode.json', document.baseURI);
-  const profileUrl = 'https://leetcode.com/u/NdOY6P9yIc/';
+  const profileUrl = `https://leetcode.com/u/${username}/`;
   const solved = document.querySelector('#leetcode-solved');
   const streak = document.querySelector('#leetcode-streak');
   const activeDays = document.querySelector('#leetcode-active-days');
@@ -42,26 +43,34 @@
     calendar.replaceChildren(fragment);
   };
 
-  fetch(file)
+  fetch(file, { cache: 'no-store' })
     .then(response => {
       if (!response.ok) throw new Error(`Activity snapshot returned HTTP ${response.status}`);
       return response.json();
     })
     .then(data => {
-      if (!data || data.username !== 'NdOY6P9yIc' || !data.submissionCalendar || typeof data.submissionCalendar !== 'object') {
+      if (!data || data.username !== username || !data.submissionCalendar || typeof data.submissionCalendar !== 'object' || Array.isArray(data.submissionCalendar)) {
         throw new Error('Activity snapshot has an unexpected format');
       }
-      solved.textContent = Number(data.totalSolved).toLocaleString();
-      streak.textContent = `${Number(data.streak).toLocaleString()} day${data.streak === 1 ? '' : 's'}`;
-      activeDays.textContent = Number(data.totalActiveDays).toLocaleString();
+      for (const value of [data.totalSolved, data.streak, data.totalActiveDays]) {
+        if (!Number.isInteger(value) || value < 0) throw new Error('Activity snapshot contains invalid statistics');
+      }
+      if (!Number.isFinite(Date.parse(data.updatedAt))) throw new Error('Activity snapshot has an invalid update date');
+      for (const [timestamp, count] of Object.entries(data.submissionCalendar)) {
+        if (!/^\d+$/.test(timestamp) || !Number.isFinite(Number(count)) || Number(count) < 0) {
+          throw new Error('Activity snapshot contains invalid submission data');
+        }
+      }
+      solved.textContent = data.totalSolved.toLocaleString();
+      streak.textContent = `${data.streak.toLocaleString()} day${data.streak === 1 ? '' : 's'}`;
+      activeDays.textContent = data.totalActiveDays.toLocaleString();
       renderCalendar(data.submissionCalendar);
       updated.textContent = `Updated ${formatDate(new Date(data.updatedAt))}`;
-      status.textContent = 'Activity refreshes daily from the public LeetCode profile.';
+      status.textContent = 'Showing the latest saved activity for the linked public LeetCode profile.';
     })
     .catch(error => {
-      console.error('Unable to load LeetCode activity:', error);
-      updated.textContent = 'Latest activity is temporarily unavailable.';
-      status.textContent = 'See the live profile for current stats and submissions.';
+      console.warn('Unable to refresh LeetCode activity; keeping the saved snapshot visible:', error);
+      status.textContent = 'Activity could not be refreshed. The saved statistics remain visible; check the profile for current submissions.';
       const link = document.createElement('a');
       link.href = profileUrl;
       link.target = '_blank';
