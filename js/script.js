@@ -31,24 +31,6 @@
     window.setTimeout(typeRole, 1800);
   }
 
-  document.querySelectorAll('.filter-button').forEach(button => button.addEventListener('click', () => {
-    const filter = button.dataset.filter;
-    const cards = [...document.querySelectorAll('.project-card')];
-    let visible = 0;
-    cards.forEach(card => {
-      const matches = filter === 'all' || card.dataset.category.split(' ').includes(filter);
-      card.hidden = !matches;
-      if (matches) visible += 1;
-    });
-    const empty = document.querySelector('.filter-empty');
-    if (empty) empty.hidden = visible > 0;
-    document.querySelectorAll('.filter-button').forEach(item => {
-      const selected = item === button;
-      item.classList.toggle('active', selected);
-      item.setAttribute('aria-pressed', String(selected));
-    });
-  }));
-
   async function loadEducation() { const grid = document.querySelector('#educationGrid'); if (!grid || !apiBase) return; try { const response = await fetch(`${apiBase}/api/education`); if (!response.ok) throw new Error('Education unavailable'); const records = await response.json(); if (!Array.isArray(records) || !records.length) return; grid.innerHTML = records.map((record, index) => `<article class="education-card reveal visible"><div class="education-year">${record.period ? escapeHtml(record.period) : `${escapeHtml(record.start_year || '')}<br><span>—</span><br>${escapeHtml(record.end_year || '')}`}</div><div class="education-details"><p class="card-index">${String(index + 1).padStart(2, '0')} / ${record.status || 'EDUCATION'}</p><h3>${escapeHtml(record.degree || record.title || '')}</h3><p class="degree">${escapeHtml(record.field_of_study || '')}</p><p class="college">${escapeHtml(record.institution || record.college || '')}</p></div><div class="cgpa"><span>${escapeHtml(record.score_label || 'CGPA')}</span><strong>${escapeHtml(record.score || record.cgpa || '—')}</strong>${record.score_suffix ? `<small>${escapeHtml(record.score_suffix)}</small>` : ''}</div></article>`).join(''); } catch { /* Static verified education remains visible when API is unavailable. */ } }
   const escapeHtml = value => String(value).replace(/[&<>'"]/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', "'":'&#39;', '"':'&quot;' }[char])); loadEducation();
 
@@ -66,9 +48,4 @@
   form?.addEventListener('input', event => { const input = event.target; if (!input.name) return; const error = document.querySelector(`[data-error-for="${input.name}"]`); if (error && input.getAttribute('aria-invalid') === 'true' && input.validity.valid) { error.textContent = ''; input.setAttribute('aria-invalid', 'false'); } });
   backToTop?.addEventListener('click', () => scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })); document.querySelector('#copyright-year').textContent = new Date().getFullYear();
 
-  const chatbot = document.querySelector('#portfolio-chatbot'); const panel = chatbot?.querySelector('.chatbot-panel'); const chatToggle = chatbot?.querySelector('.chatbot-toggle'); const messages = chatbot?.querySelector('.chatbot-messages'); const input = chatbot?.querySelector('.chatbot-input');
-  const addMessage = (sender, text) => { const bubble = document.createElement('div'); bubble.className = `chat-message ${sender}`; bubble.textContent = text; messages.appendChild(bubble); messages.scrollTop = messages.scrollHeight; };
-  const askAssistant = async question => { addMessage('user', question); const typing = document.createElement('div'); typing.className = 'chat-message bot'; typing.textContent = 'Thinking…'; messages.appendChild(typing); if (!apiBase) { typing.textContent = 'The assistant API is not configured for this deployment yet.'; return; } try { const response = await fetch(`${apiBase}/api/chatbot/message`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: question }) }); const data = await response.json(); if (!response.ok) throw new Error(data.error || 'Assistant unavailable.'); typing.remove(); addMessage('bot', data.answer); } catch (error) { typing.textContent = error.message === 'Failed to fetch' ? 'The assistant server is unavailable. Please try again later.' : error.message; } };
-  const openChat = () => { panel.hidden = false; chatToggle.setAttribute('aria-expanded', 'true'); input.focus(); if (!messages.children.length) addMessage('bot', 'Hi! I’m Ankit’s AI Portfolio Assistant. Ask me about education, skills, projects, or interests.'); }; chatToggle?.addEventListener('click', openChat); chatbot?.querySelector('.chatbot-close')?.addEventListener('click', () => { panel.hidden = true; chatToggle.setAttribute('aria-expanded', 'false'); }); chatbot?.querySelector('.chatbot-form')?.addEventListener('submit', event => { event.preventDefault(); const question = input.value.trim(); if (question) { input.value = ''; askAssistant(question); } }); chatbot?.querySelectorAll('.chatbot-quick button').forEach(button => button.addEventListener('click', () => askAssistant(button.textContent)));
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && panel && !panel.hidden) { panel.hidden = true; chatToggle.setAttribute('aria-expanded', 'false'); chatToggle.focus(); } });
 })();

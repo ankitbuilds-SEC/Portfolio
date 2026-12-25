@@ -5,7 +5,7 @@ A responsive personal portfolio for Ankit Kumar, focused on Python full-stack de
 ## Architecture
 
 - Static HTML, CSS, and vanilla JavaScript frontend.
-- Lightweight Node.js API in `backend/server.js` for the portfolio assistant.
+- Lightweight Node.js API in `backend/server.js`; its chatbot endpoints remain available but are not connected to the website.
 - GitHub Pages hosts the frontend; the Node API requires a separate host.
 - No React build step or database-backed contact service is required by the frontend.
 
@@ -14,8 +14,9 @@ A responsive personal portfolio for Ankit Kumar, focused on Python full-stack de
 - Responsive navigation, focus states, reduced-motion support, scroll progress, and back-to-top control.
 - Light and dark themes with saved preference and system-theme support.
 - Existing profile photo and verified education details.
-- Skills, Generative AI and analytics focus areas, and category-filtered project showcase.
-- Portfolio assistant project with optional server-side OpenAI integration and a profile-grounded offline fallback.
+- Skills, Generative AI and analytics focus areas.
+- LeetCode profile link, solved-problem and streak stats, and a daily refreshed activity calendar.
+- A projects section reserved for upcoming work; the visible portfolio chatbot and its showcase have been removed.
 - Contact-form validation that opens a prefilled email draft.
 - No resume PDF or certificates are included yet; resume requests use the published contact email.
 
@@ -30,7 +31,7 @@ npm start
 
 Serve the static frontend from another terminal and open `index.html`. On localhost the frontend uses `http://localhost:3000` for API calls.
 
-Without `OPENAI_API_KEY`, the assistant responds from approved portfolio data and reports `provider: offline`; it does not invent projects or experience.
+The backend assistant API remains optional. Without `OPENAI_API_KEY`, its endpoints respond from approved portfolio data and report `provider: offline`.
 
 ## API routes
 
@@ -50,4 +51,6 @@ The frontend deploys automatically to:
 
 https://ankitbuilds-sec.github.io/Portfolio/
 
-To make the chatbot use the real AI service in production, deploy `backend/server.js` to a Node-compatible host, set `OPENAI_API_KEY`, `OPENAI_MODEL`, and `CORS_ALLOWED_ORIGINS`, then define `window.__API_BASE__` before `js/script.js` loads.
+The Pages workflow refreshes `data/leetcode.json` daily from the public LeetCode profile (00:17 UTC) and deploys the updated activity snapshot without committing generated daily data. The last committed snapshot remains available if LeetCode is temporarily unreachable.
+
+The backend assistant API is not used by the current frontend. If you deploy it separately for another client, configure `OPENAI_API_KEY`, `OPENAI_MODEL`, and `CORS_ALLOWED_ORIGINS` on the Node host.

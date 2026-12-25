@@ -339,13 +339,9 @@ h1, h2, h3, p { margin-top: 0; }
 .analytics-step h3 { margin: 0 0 7px; font: 600 19px var(--font-display); letter-spacing: -.04em; }
 .analytics-step p { max-width: 220px; margin: 0; color: var(--muted); font-size: 11px; }
 
-.project-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -10px 0 27px; }
-.filter-button { display: inline-flex; align-items: center; gap: 12px; padding: 9px 12px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; font-size: 10px; transition: background .2s ease, color .2s ease, border-color .2s ease; }
-.filter-button:hover, .filter-button.active { border-color: var(--ink); background: var(--ink); color: var(--surface); }
-.filter-button span { color: var(--accent); font: 9px "DM Mono", monospace; }
 .projects-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
 .project-card { display: grid; grid-template-columns: 1.02fr .98fr; border: 1px solid var(--line); background: var(--surface); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
-.project-card[hidden], .filter-empty[hidden] { display: none; }
+.project-card[hidden] { display: none; }
 .project-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--shadow); }
 .project-preview { position: relative; display: flex; min-height: 335px; flex-direction: column; overflow: hidden; padding: 18px; background: #222927; }
 .project-preview::before { position: absolute; top: -50px; right: -32px; width: 210px; height: 210px; border: 1px solid rgba(242, 178, 169, .28); border-radius: 50%; content: ""; }
@@ -371,7 +367,9 @@ h1, h2, h3, p { margin-top: 0; }
 .project-footer a { color: var(--ink); font-weight: 700; text-decoration-color: var(--accent); text-underline-offset: 4px; white-space: nowrap; }
 .project-footer a:hover { color: var(--accent); }
 .project-footer a span { color: var(--accent); }
-.filter-empty { margin: 0; padding: 34px; border: 1px dashed var(--line); color: var(--muted); text-align: center; font-size: 12px; }
+.projects-empty { padding: 35px 20px; border: 1px dashed var(--line); background: var(--surface); text-align: center; }
+.projects-empty p { margin: 0; color: var(--muted); font-size: 11px; }
+.projects-empty .section-kicker { margin-bottom: 8px; color: var(--accent); }
 
 .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .service { position: relative; min-height: 220px; padding: 22px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .2s ease; }
@@ -534,8 +532,6 @@ h1, h2, h3, p { margin-top: 0; }
   .education-details .degree, .education-details .college { font-size: 10px; }
   .cgpa { min-width: 69px; padding-left: 12px; }
   .cgpa strong { font-size: 29px; }
-  .project-filters { gap: 6px; }
-  .filter-button { gap: 7px; padding: 8px; font-size: 9px; }
   .project-preview { min-height: 250px; padding: 14px; }
   .project-card-body { padding: 23px 19px; }
   .project-footer { flex-wrap: wrap; }

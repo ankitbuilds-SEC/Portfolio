@@ -5,11 +5,11 @@
 1. Push changes to `main`.
 2. GitHub Actions runs `.github/workflows/deploy-pages.yml`.
 3. Verify the published site at https://ankitbuilds-sec.github.io/Portfolio/.
-4. Check navigation, images, project category filters, light/dark themes, and the contact email draft.
+4. Check navigation, images, LeetCode activity, light/dark themes, and the contact email draft.
 
-## API and chatbot
+## Optional backend API
 
-GitHub Pages cannot execute Node.js. Deploy `backend/server.js` separately on a Node host. The portfolio assistant currently has an offline fallback; its hosted OpenAI integration remains optional.
+GitHub Pages cannot execute Node.js. The backend chatbot API remains available in `backend/server.js`, but the portfolio frontend no longer displays or calls it. Deploy the API separately only if another client needs it. Without an OpenAI key it uses its offline fallback.
 
 Set these server environment variables:
 
@@ -19,7 +19,7 @@ OPENAI_MODEL=gpt-4o-mini
 CORS_ALLOWED_ORIGINS=https://ankitbuilds-sec.github.io,http://localhost:4173
 ```
 
-Set `window.__API_BASE__` in the frontend to the deployed API origin before `js/script.js` loads. Verify `/api/health`, `/api/chatbot/status`, and a `POST /api/chatbot/message` request without exposing the API key.
+Verify `/api/health`, `/api/chatbot/status`, and a `POST /api/chatbot/message` request directly if the API is deployed. Never expose the API key.
 
 ## Current limitation
 

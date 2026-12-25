@@ -3,6 +3,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 0 * * *'
   workflow_dispatch:
 
 permissions:
@@ -27,6 +29,13 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Refresh LeetCode activity
+        run: node scripts/update-leetcode.mjs
+        continue-on-error: true
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
