@@ -1,6 +1,6 @@
 # Ankit Kumar — Developer Portfolio
 
-A responsive personal portfolio for Ankit Kumar, focused on Python full-stack development, Generative AI, and data analytics.
+A responsive personal portfolio for Ankit Kumar, presented as a Data Analyst, AI Enthusiast, and Python Developer.
 
 ## Architecture
 
@@ -12,8 +12,8 @@ A responsive personal portfolio for Ankit Kumar, focused on Python full-stack de
 ## Features
 
 - Responsive navigation, focus states, reduced-motion support, scroll progress, and back-to-top control.
-- Light and dark themes with saved preference and system-theme support.
-- Responsive transparent folded-arms portrait, animated gradient hero, and verified education details.
+- Dark navy and light themes with a saved preference; the requested navy palette is the default.
+- Responsive portrait, animated navy-and-cyan hero, and verified education details.
 - Skills grouped by programming, analytics, visualization, full-stack development, Generative AI, and developer tools.
 - Project cards distinguish the documented Shop Mind AI repository from project titles that still need public details.
 - LeetCode profile link, solved-problem and streak stats, and a daily refreshed activity calendar.

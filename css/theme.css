@@ -1,30 +1,45 @@
-.dark-mode {
-  color-scheme: dark;
-  --paper: #10162c;
-  --surface: #171f3a;
-  --surface-strong: #202a4b;
-  --ink: #eff3ff;
-  --muted: #b1bfdc;
-  --accent: #9eb3ff;
-  --accent-strong: #c5b2ff;
-  --accent-soft: #202647;
-  --sage: #2b365b;
-  --line: #303c61;
-  --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+.light-mode {
+  color-scheme: light;
+  --paper: #f8fafc;
+  --surface: #ffffff;
+  --surface-strong: #f1f5f9;
+  --ink: #172033;
+  --muted: #475569;
+  --accent: #2563eb;
+  --accent-strong: #1d4ed8;
+  --accent-soft: #edf4ff;
+  --sage: rgba(37, 99, 235, .12);
+  --line: #dbe3ee;
+  --shadow: 0 22px 60px rgba(15, 23, 42, .1);
 }
-.dark-mode body, .dark-mode { background: var(--paper); color: var(--ink); }
-.dark-mode body::before { background-image: radial-gradient(rgba(169, 197, 255, .06) .7px, transparent .7px); }
-.dark-mode .site-header { background: rgba(11, 18, 50, .88); }
-.dark-mode .site-header.scrolled { background: rgba(11, 18, 50, .96); }
-.dark-mode .ticker, .dark-mode .skill-card, .dark-mode .empty-state, .dark-mode .contact-form, .dark-mode .education-card { background: var(--surface); }
-.dark-mode .ticker-track { color: var(--ink); }
-.dark-mode .button-ghost, .dark-mode .button-outline, .dark-mode .theme-toggle { background: var(--surface); color: var(--ink); }
-.dark-mode .button-primary { color: var(--paper); }
-.dark-mode .focus-section { background: #171f3a; }
-.dark-mode .focus-item { border-color: rgba(169, 197, 255, .16); }
-.dark-mode .process-section { background: var(--accent-soft); }
-.dark-mode .process-grid, .dark-mode .process-step { border-color: rgba(169, 197, 255, .16); }
-.dark-mode .contact-form input, .dark-mode .contact-form textarea { color: var(--ink); }
+.light-mode body, .light-mode { background: var(--paper); color: var(--ink); }
+.light-mode body::before { background-image: radial-gradient(rgba(71, 85, 105, .055) .7px, transparent .7px); }
+.light-mode .site-header { background: rgba(248, 250, 252, .9); }
+.light-mode .site-header.scrolled { background: rgba(248, 250, 252, .97); }
+.light-mode .brand { color: var(--ink); }
+.light-mode .nav-link { color: var(--muted); }
+.light-mode .nav-link:hover, .light-mode .nav-link.active { color: var(--accent); }
+.light-mode .button-ghost, .light-mode .button-outline, .light-mode .theme-toggle { background: var(--surface); color: var(--ink); }
+.light-mode .education-card, .light-mode .skill-card, .light-mode .project-card, .light-mode .contact-form,
+.light-mode .certificate-card, .light-mode .experience-card, .light-mode .learning-section .empty-state,
+.light-mode .leetcode-card { background: var(--surface); }
+.light-mode .about-copy > p:not(.section-kicker), .light-mode .project-note, .light-mode .project-status,
+.light-mode .experience-details > p:not(.card-index), .light-mode .contact-intro > p:not(.section-kicker),
+.light-mode .analytics-heading > p, .light-mode .heading-note { color: var(--muted); }
+.light-mode .education-details h3, .light-mode .skill-card h3, .light-mode .certificate-details h3,
+.light-mode .experience-details h3, .light-mode .contact-links a, .light-mode .copy-email,
+.light-mode .project-links a { color: var(--ink); }
+.light-mode .skill-list span, .light-mode .project-tags span, .light-mode .experience-tags span { background: #f8fafc; color: #334155; }
+.light-mode .focus-section, .light-mode .process-section { background: #edf4ff; }
+.light-mode .focus-item, .light-mode .process-grid, .light-mode .process-step { border-color: rgba(30, 41, 59, .14); }
+.light-mode .contact-form label { color: var(--muted); }
+.light-mode .contact-form input, .light-mode .contact-form textarea { color: var(--ink); }
+.light-mode .contact-form input::placeholder, .light-mode .contact-form textarea::placeholder { color: #64748b; }
+.light-mode .ticker { background: #edf4ff; }
+.light-mode .ticker-track { color: #334155; }
+.light-mode .leetcode-day, .light-mode .leetcode-legend i { background: #f1f5f9; }
+.light-mode .hero .button-ghost { color: #fff; }
 @media (max-width: 780px) {
-  .dark-mode .nav-menu { background: var(--paper); }
+  .light-mode .nav-menu, .light-mode .site-header:not(.scrolled) .nav-menu { background: #f8fafc; }
+  .light-mode .nav-link { color: #334155; }
 }
