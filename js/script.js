@@ -97,6 +97,51 @@
     input.setAttribute('aria-invalid', String(Boolean(message)));
     if (!form.querySelector('[aria-invalid="true"]')) formStatus.textContent = '';
   });
+  const dashboardDialog = document.querySelector('#dashboard-dialog');
+  const dashboardImage = dashboardDialog?.querySelector('.dashboard-preview-image');
+  const dashboardStage = dashboardDialog?.querySelector('.dashboard-dialog-stage');
+  const dashboardZoomLabel = dashboardDialog?.querySelector('#dashboard-zoom-level');
+  const zoomInButton = dashboardDialog?.querySelector('[data-dashboard-zoom-in]');
+  const zoomOutButton = dashboardDialog?.querySelector('[data-dashboard-zoom-out]');
+  let dashboardZoom = 1;
+  const updateDashboardZoom = () => {
+    if (!dashboardImage) return;
+    dashboardImage.style.width = `${dashboardZoom * 100}%`;
+    if (dashboardZoomLabel) dashboardZoomLabel.textContent = `${Math.round(dashboardZoom * 100)}%`;
+    if (zoomInButton) zoomInButton.disabled = dashboardZoom >= 3;
+    if (zoomOutButton) zoomOutButton.disabled = dashboardZoom <= 1;
+  };
+  document.querySelectorAll('[data-dashboard-open]').forEach(button => button.addEventListener('click', () => {
+    if (!dashboardDialog) return;
+    dashboardZoom = 1;
+    updateDashboardZoom();
+    if (typeof dashboardDialog.showModal === 'function') dashboardDialog.showModal();
+    else window.open('assets/images/olist-customer-analysis-dashboard.png', '_blank', 'noopener');
+    dashboardDialog.querySelector('[data-dashboard-close]')?.focus();
+  }));
+  zoomInButton?.addEventListener('click', () => {
+    dashboardZoom = Math.min(3, dashboardZoom + .25);
+    updateDashboardZoom();
+  });
+  zoomOutButton?.addEventListener('click', () => {
+    dashboardZoom = Math.max(1, dashboardZoom - .25);
+    updateDashboardZoom();
+  });
+  dashboardDialog?.querySelector('[data-dashboard-zoom-reset]')?.addEventListener('click', () => {
+    dashboardZoom = 1;
+    updateDashboardZoom();
+    if (dashboardStage) {
+      dashboardStage.scrollTop = 0;
+      dashboardStage.scrollLeft = 0;
+    }
+  });
+  dashboardDialog?.querySelector('[data-dashboard-close]')?.addEventListener('click', () => dashboardDialog.close());
+  dashboardDialog?.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      dashboardDialog.close();
+    }
+  });
   backToTop?.addEventListener('click', () => scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })); document.querySelector('#copyright-year').textContent = new Date().getFullYear();
 
 })();

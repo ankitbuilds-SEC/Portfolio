@@ -558,3 +558,65 @@ h1, h2, h3, p { margin-top: 0; }
   .reveal { opacity: 1; transform: none; }
   .hero::before { animation: none; }
 }
+
+.featured-project-card { grid-column: 1 / -1; gap: 20px; }
+.olist-feature-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(20px, 3vw, 36px); }
+.dashboard-thumbnail { position: relative; display: block; min-width: 0; padding: 0; overflow: hidden; border: 1px solid var(--line); background: #203d6b; color: #fff; cursor: zoom-in; text-align: left; }
+.dashboard-thumbnail img { display: block; width: 100%; height: auto; }
+.dashboard-thumbnail > span { position: absolute; right: 10px; bottom: 10px; left: 10px; display: flex; justify-content: space-between; gap: 12px; padding: 9px 12px; background: rgba(8, 13, 45, .88); color: #fff; font-size: 10px; font-weight: 700; }
+.dashboard-thumbnail:hover > span { background: var(--accent-strong); }
+.olist-feature-copy h3 { margin-top: 0; }
+.olist-insight-list { display: grid; gap: 9px; margin: 20px 0 14px; padding: 0; list-style: none; }
+.olist-insight-list li { padding-left: 14px; border-left: 2px solid var(--accent); color: var(--muted); font-size: 11px; }
+.olist-insight-list strong { color: var(--ink); }
+.olist-proxy-note { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+.olist-metric-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.olist-metric { display: flex; min-width: 0; min-height: 82px; flex-direction: column-reverse; justify-content: center; gap: 4px; padding: 12px; border: 1px solid var(--line); background: var(--paper); }
+.olist-metric span { color: var(--muted); font: 8px/1.45 "DM Mono", monospace; }
+.olist-metric strong { color: var(--accent); font: 600 clamp(17px, 1.8vw, 23px)/1 var(--font-display); letter-spacing: -.05em; }
+.olist-project-facts { margin: -4px 0 0; color: var(--muted); font-size: 10px; line-height: 1.8; }
+.olist-project-facts strong { color: var(--ink); }
+.olist-project-facts span { padding-inline: 5px; color: var(--accent); }
+.olist-project-links { margin-top: 0; gap: 9px; }
+.olist-project-links .button { min-height: 38px; }
+.olist-case-study { margin-top: 42px; padding: clamp(24px, 4vw, 46px); border: 1px solid var(--line); background: var(--surface); scroll-margin-top: 100px; }
+.olist-case-study-heading { max-width: 760px; margin-bottom: 30px; }
+.olist-case-study-heading h3 { margin: 11px 0; font: 600 clamp(25px, 3vw, 36px)/1.15 var(--font-display); letter-spacing: -.05em; }
+.olist-case-study-heading > p:last-child { margin: 0; color: var(--muted); font-size: 12px; }
+.olist-case-study-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; border-top: 1px solid var(--line); }
+.olist-case-block { padding: 22px 0; border-bottom: 1px solid var(--line); }
+.olist-case-block h4, .olist-findings h4, .olist-limitations h4 { margin: 10px 0 7px; font: 600 18px/1.3 var(--font-display); letter-spacing: -.03em; }
+.olist-case-block p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+.olist-findings { padding-top: 24px; }
+.olist-findings ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; margin: 14px 0 0; padding-left: 18px; color: var(--muted); font-size: 11px; }
+.olist-findings li::marker { color: var(--accent); }
+.olist-limitations { margin-top: 25px; padding: 18px 20px; border-left: 3px solid var(--accent); background: var(--accent-soft); }
+.olist-limitations h4 { margin-top: 0; }
+.olist-limitations p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+
+.dashboard-dialog { display: grid; right: 0; left: 0; width: auto; max-width: none; height: 100vh; height: 100dvh; max-height: none; grid-template-rows: auto minmax(0, 1fr); gap: 14px; margin: 0; padding: clamp(12px, 2vw, 24px); overflow: hidden; border: 0; background: var(--paper); color: var(--ink); }
+.dashboard-dialog:not([open]) { display: none; }
+.dashboard-dialog::backdrop { background: rgba(5, 9, 28, .9); }
+.dashboard-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.dashboard-dialog-header h2 { margin: 0 0 3px; font: 600 clamp(16px, 2vw, 22px)/1.25 var(--font-display); }
+.dashboard-dialog-header p { margin: 0; color: var(--muted); font-size: 10px; }
+.dashboard-dialog-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 7px; }
+.dashboard-dialog-controls > span { min-width: 44px; color: var(--muted); font: 10px "DM Mono", monospace; text-align: center; }
+.dashboard-dialog-controls button:disabled { cursor: not-allowed; opacity: .48; }
+.dashboard-dialog-stage { min-height: 0; overflow: auto; border: 1px solid var(--line); background: #203d6b; }
+.dashboard-preview-image { display: block; width: 100%; max-width: none; height: auto; margin: 0 auto; transform-origin: top left; }
+
+@media (max-width: 780px) {
+  .olist-metric-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dashboard-dialog-header { align-items: flex-start; flex-direction: column; }
+  .dashboard-dialog-controls { justify-content: flex-start; }
+}
+@media (max-width: 520px) {
+  .olist-feature-layout, .olist-case-study-grid { grid-template-columns: 1fr; }
+  .olist-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .olist-findings ul { grid-template-columns: 1fr; }
+  .olist-project-facts span { padding-inline: 2px; }
+  .olist-case-study { margin-top: 26px; padding: 22px 18px; }
+  .dashboard-dialog { padding: 10px; }
+  .dashboard-dialog-controls { gap: 5px; }
+}
